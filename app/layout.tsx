@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
+import { THEME_SCRIPT } from "@/components/landing/landing-script"
 
 export const metadata: Metadata = {
   title: "SyncPocket · Deja que tu música hable por ti",
@@ -23,10 +23,12 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className="antialiased font-sans"
+      className="dark antialiased font-sans"
+      style={{ colorScheme: "dark" }}
     >
       <body>
-        <ThemeProvider defaultTheme="dark">{children}</ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {children}
       </body>
     </html>
   )

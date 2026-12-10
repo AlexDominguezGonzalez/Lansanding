@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   experimental: {
     // Tailwind genera poco CSS: inlinearlo evita la petición que bloquea el render (mejor FCP/LCP)
     inlineCss: true,
+    // Pingdom/YSlow penaliza cada JS por encima de 3: fusionamos todo en el mínimo de chunks
+    turbopackChunking: {
+      minChunkSize: 10_000_000,
+      maxChunkCountPerGroup: 1,
+      maxMergeChunkSize: 10_000_000,
+    },
   },
 }
 

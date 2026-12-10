@@ -16,12 +16,12 @@ import {
   Upload,
   UserPlus,
   X,
-} from "lucide-react"
-import Link from "next/link"
+} from "@/components/landing/icons"
 
 import { cn } from "@/lib/utils"
 import { AuditionCard } from "@/components/landing/audition-card"
 import { CountdownDemo } from "@/components/landing/countdown-demo"
+import { LANDING_SCRIPT } from "@/components/landing/landing-script"
 import { Waveform } from "@/components/landing/waveform"
 
 const NAV = [
@@ -47,6 +47,7 @@ export default function Page() {
         <FinalCta />
       </main>
       <Footer />
+      <script dangerouslySetInnerHTML={{ __html: LANDING_SCRIPT }} />
     </div>
   )
 }
@@ -70,14 +71,14 @@ function linkButton(variant: keyof typeof LINK_BUTTON = "default") {
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+    <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
       <span className="grid size-8 place-items-center rounded-xl bg-primary text-primary-foreground">
         <AudioLines className="size-4.5" />
       </span>
       <span className="text-lg">
         Sync<span className="text-primary">Pocket</span>
       </span>
-    </Link>
+    </a>
   )
 }
 
