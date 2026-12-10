@@ -44,13 +44,14 @@ async function renderLanding() {
 let html = await renderLanding()
 
 // Fuera el runtime de Next: chunks externos, sus preloads y el payload RSC inline.
+// Se conservan nuestros scripts inline y el JSON-LD.
 // La página no tiene componentes de cliente; su interactividad va en scripts propios.
 html = html
   .replace(/<script[^>]*\ssrc="[^"]*"[^>]*><\/script>/g, "")
   .replace(/<link rel="preload" as="script"[^>]*\/>/g, "")
   .replace(/<link rel="preconnect" href="\/"[^>]*\/>/g, "")
-  .replace(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g, (tag, body) =>
-    body.startsWith("(function(){") ? tag : ""
+  .replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g, (tag, attrs = "", body) =>
+    body.startsWith("(function(){") || attrs.includes("application/ld+json") ? tag : ""
   )
   .replace(/<!--\/?\$\??-->/g, "")
   .replace(/ data-precedence="next" data-href="[^"]*"/g, "")

@@ -6,6 +6,17 @@ import { PRESETS, PROFILES } from "@/components/landing/data"
 // Las clases de Tailwind que se añaden/quitan aquí aparecen literales en este archivo
 // para que Tailwind las detecte y las incluya en el CSS.
 
+// Menú móvil (<details>): se cierra al elegir un enlace, con Escape o al tocar fuera.
+const MENU = `
+var menu=document.querySelector("[data-menu]");
+if(menu){
+  var closeMenu=function(){if(menu.open){menu.open=false;menu.querySelector("summary").focus()}};
+  menu.addEventListener("click",function(e){if(e.target.closest("a"))menu.open=false});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+  document.addEventListener("click",function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
+}
+`
+
 const AUDITION = `
 var P=${JSON.stringify(PROFILES)};
 var card=document.querySelector("[data-audition]");
@@ -158,6 +169,7 @@ function paintWave(w,seed,progress){
     bars[i].classList.toggle("bg-primary",on);bars[i].classList.toggle("bg-primary/25",!on);
   }
 }
+${MENU}
 ${AUDITION}
 ${COUNTDOWN}
 })();`
