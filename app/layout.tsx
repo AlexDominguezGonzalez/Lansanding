@@ -4,6 +4,8 @@ import "./globals.css"
 import { THEME_SCRIPT } from "@/components/landing/landing-script"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lansanding.vercel.app"),
+  alternates: { canonical: "/" },
   title: "SyncPocket · Deja que tu música hable por ti",
   description:
     "Matchmaking musical para músicos locales: audiciones a ciegas, perfiles sonoros por badges y chats anti-ghosting de 48 horas.",
