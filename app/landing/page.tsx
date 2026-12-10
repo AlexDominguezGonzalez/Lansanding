@@ -23,6 +23,8 @@ import { cn } from "@/lib/utils"
 import { AuditionCard } from "@/components/landing/audition-card"
 import { CountdownDemo } from "@/components/landing/countdown-demo"
 import { LANDING_SCRIPT } from "@/components/landing/landing-script"
+import { Logo } from "@/components/landing/logo"
+import { REPO, SITE } from "@/lib/agent-content"
 import { Waveform } from "@/components/landing/waveform"
 
 const NAV = [
@@ -74,19 +76,6 @@ function linkButton(variant: keyof typeof LINK_BUTTON = "default") {
   return cn(
     "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-transparent text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/30 [&_svg]:shrink-0",
     LINK_BUTTON[variant]
-  )
-}
-
-function Logo() {
-  return (
-    <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
-      <span className="grid size-8 place-items-center rounded-xl bg-primary text-primary-foreground">
-        <AudioLines className="size-4.5" />
-      </span>
-      <span className="text-lg">
-        Sync<span className="text-primary">Pocket</span>
-      </span>
-    </a>
   )
 }
 
@@ -798,12 +787,20 @@ const FOOTER_LINKS = [
       { href: "/llms.txt", label: "Resumen para agentes IA" },
     ],
   },
+  {
+    title: "Proyecto",
+    links: [
+      { href: "/about", label: "Sobre SyncPocket" },
+      { href: "/contact", label: "Contacto" },
+      { href: "/privacy", label: "Privacidad" },
+    ],
+  },
 ]
 
 function Footer() {
   return (
     <footer className="border-t bg-card/40 text-sm text-muted-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
           <Logo />
           <p className="max-w-xs leading-relaxed">
@@ -866,7 +863,6 @@ function Footer() {
 /* ------------------------------------------------------------------ */
 
 // Datos estructurados (schema.org) para buscadores y agentes de IA.
-const SITE = "https://lansanding.vercel.app"
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -877,6 +873,8 @@ const JSON_LD = {
       url: SITE,
       slogan: "Deja que tu música hable por ti",
       areaServed: "Barcelona",
+      sameAs: [REPO],
+      knowsAbout: ["matchmaking musical", "audiciones a ciegas", "buscar banda"],
     },
     {
       "@type": "WebSite",
@@ -891,6 +889,7 @@ const JSON_LD = {
       name: "SyncPocket",
       url: SITE,
       applicationCategory: "SocialNetworkingApplication",
+      keywords: "matchmaking musical, audiciones a ciegas, buscar banda, músicos locales",
       operatingSystem: "Web",
       inLanguage: "es",
       description:

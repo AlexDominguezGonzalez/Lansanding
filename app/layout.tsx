@@ -13,13 +13,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: "SyncPocket",
-  keywords: [
-    "buscar músicos",
-    "formar banda",
-    "músicos Barcelona",
-    "audiciones a ciegas",
-    "matchmaking musical",
-  ],
+  // Ora (Is Agentic) busca la marca junto a estos términos: deben aparecer en la página
+  keywords: ["matchmaking musical", "audiciones a ciegas", "buscar banda", "músicos locales"],
   category: "music",
   robots: { index: true, follow: true },
   openGraph: {

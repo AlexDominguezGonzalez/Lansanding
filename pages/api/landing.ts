@@ -13,7 +13,8 @@ const GZIPPED = gzipSync(LANDING_HTML, { level: 9 })
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader("Content-Type", "text/html; charset=utf-8")
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=31536000, stale-while-revalidate")
-  res.setHeader("Vary", "Accept-Encoding")
+  // Accept: la misma URL responde Markdown a los agentes (ver next.config.ts)
+  res.setHeader("Vary", "Accept, Accept-Encoding")
 
   if (!/\bgzip\b/.test(req.headers["accept-encoding"] ?? "")) {
     res.end(LANDING_HTML)
